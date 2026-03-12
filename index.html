@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahdiii | Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="mouse-glow"></div>
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="dashboard-wrapper">
+        <header class="main-header">
+            <div class="brand">
+                <div class="logo-orb"></div>
+                <h1>Fahdiii</h1>
+                <span class="role-badge">Software Engineer</span>
+            </div>
+            <div class="header-status">
+                <span id="clock">00:00:00</span>
+                <div class="status-pill"><span class="pulse-dot"></span> Uptime: <span id="uptime-val">0m 0s</span></div>
+            </div>
+        </header>
+
+        <main class="bento-container">
+            <section class="bento-card terminal-card wide tall">
+                <div class="card-label">Terminal Core</div>
+                <div class="terminal-body" id="terminal-scroll">
+                    <div id="terminal-output">
+                        <pre class="ascii-logo">
+ FFFFF  AAAAA  H   H  AAAAA  DDDD
+ F      A   A  H   H  A   A  D   D
+ FFFF   AAAAA  HHHHH  AAAAA  D   D
+ F      A   A  H   H  A   A  D   D
+ F      A   A  H   H  A   A  DDDD</pre>
+                        <div class="welcome-msg">FahadOS v2.0.26. Type 'help'.</div>
+                    </div>
+                    <div class="input-line">
+                        <span class="prompt">❯</span>
+                        <input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </section>
+
+            <div class="bento-card discord-card">
+                <div class="card-label">Live Presence</div>
+                <div class="discord-content">
+                    <div class="avatar-wrapper">
+                        <img id="d-avatar" src="https://via.placeholder.com/64" alt="Avatar">
+                        <div id="d-status" class="status-indicator"></div>
+                    </div>
+                    <div class="discord-info">
+                        <div class="user-tag">
+                            <span id="d-username">Fahdiii</span>
+                            <span class="dev-badge">Active Developer</span>
+                        </div>
+                        <small id="d-activity-type">System Status</small>
+                        <p id="d-activity">Connecting...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card project-card">
+                <div class="card-label">Featured Repository</div>
+                <div id="repo-content">
+                    <h3 id="repo-name" class="repo-title">Loading...</h3>
+                    <p id="repo-desc" class="repo-description">Fetching project data...</p>
+                    <div class="repo-stats">
+                        <span>⭐ <span id="repo-stars">0</span></span>
+                        <span>🍴 <span id="repo-forks">0</span></span>
+                        <span id="repo-lang-tag" class="tag">Source</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="bento-card wide-showcase">
+                <div class="card-label">Project Showcase</div>
+                <div id="carousel-container">
+                    <div class="carousel-track" id="carousel-track">
+                        <div class="carousel-item active">
+                            <div class="project-details">
+                                <h2>Python Automation</h2>
+                                <p>Custom scripts for data scraping and workflow optimization.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="project-details">
+                                <h2>Modern Web UI</h2>
+                                <p>Responsive interfaces built with HTML, CSS, and JS.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-nav">
+                    <span class="nav-dot active" onclick="jumpToSlide(0)"></span>
+                    <span class="nav-dot" onclick="jumpToSlide(1)"></span>
+                </div>
+            </section>
+
+            <div class="bento-card stats-card">
+                <div class="card-label">Productivity</div>
+                <div class="stats-flex">
+                    <div class="stat-item">
+                        <h2 id="count-hours">0</h2>
+                        <label>Hours</label>
+                    </div>
+                    <div class="stat-item">
+                        <h2 id="count-projects">0</h2>
+                        <label>Projects</label>
+                    </div>
+                    <div class="stat-item">
+                        <h2 id="count-coffee">0</h2>
+                        <label>Cups</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card spotify-card">
+                <div class="card-label">Now Playing</div>
+                <div class="spotify-content">
+                    <div class="music-waves">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="track-info">
+                        <p id="s-track">Not Listening</p>
+                        <small id="s-artist">Spotify</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card stack-card">
+                <div class="card-label">Architecture</div>
+                <div class="skills-grid">
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Python</span><span>95%</span></div>
+                        <div class="skill-track"><div class="skill-fill" style="width: 95%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Web UI</span><span>90%</span></div>
+                        <div class="skill-track"><div class="skill-fill" style="width: 90%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+                    <footer class="minimal-footer">
+    <div class="footer-divider"></div>
+    <div class="footer-links">
+        <a href="https://github.com/co3er" target="_blank" class="footer-item">
+            <span class="icon">github</span>
+            <span class="label">co3er</span>
+        </a>
+        <a href="mailto:your-email@example.com" class="footer-item">
+            <span class="icon">email</span>
+            <span class="label">contact</span>
+        </a>
+        <a href="https://discord.com/users/1097187597048086548" target="_blank" class="footer-item">
+            <span class="icon">discord</span>
+            <span class="label">fahdiii</span>
+        </a>
+    </div>
+    <p class="copyright">&copy; 2026 FahadOS Core. All rights reserved.</p>
+</footer>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

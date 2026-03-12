@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 | Access Denied</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            text-align: center;
+            background: #080808;
+        }
+        .error-box {
+            border: 1px solid var(--accent);
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        h1 { font-size: 80px; color: var(--accent); margin-bottom: 10px; }
+        p { color: var(--text-dim); margin-bottom: 20px; font-family: 'JetBrains Mono'; }
+        .back-btn {
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: #fff; color: #000; }
+    </style>
+</head>
+<body>
+    <div class="error-box">
+        <h1>404</h1>
+        <p>❯ ERROR: DIRECTORY_NOT_FOUND</p>
+        <p style="font-size: 12px;">The requested resource is protected or does not exist.</p>
+        <br>
+        <a href="index.html" class="back-btn">RETURN TO HOME</a>
+    </div>
+</body>
+</html>
